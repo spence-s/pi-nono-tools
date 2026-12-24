@@ -23,6 +23,12 @@ Start `pi` normally to use nono's defaults, or select an existing native nono pr
 NONO_PROFILE=my-profile pi
 ```
 
+For `~/.config/nono/profiles/pi.json`, use `NONO_PROFILE=pi pi` or an explicit path:
+
+```sh
+NONO_PROFILE="$HOME/.config/nono/profiles/pi.json" pi
+```
+
 To try a local checkout without installing the extension, run these commands from the repository root:
 
 ```sh
@@ -50,6 +56,20 @@ not the entire Pi environment. The extension does not read `safetypin.json`.
   Search limits apply to output lines, including context.
 - This does **not** sandbox Pi, other extensions, other tools, or interactive
   `!` commands. Don't load another override for the same tools.
+
+## Denial diagnostics
+
+Pi receives the active wrapped tool names and the selected `NONO_PROFILE`, not
+profile contents. On a filesystem permission error the extension checks the
+requested path (the search root for searches) with `nono why --self --json` in
+a fresh sandbox using the same launch options. This checks current policy,
+not the history of the failed process. Only a denied result prompts a narrow
+profile suggestion. An inconclusive check preserves the original error.
+
+For Bash and network failures the agent gets diagnostic guidance instead of
+guessing paths or hosts from command output. The extension never edits profiles
+or retries a failed operation. Changes to a profile file apply on the next
+invocation; restart Pi to change its environment.
 
 ## Checks
 
