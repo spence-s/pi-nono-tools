@@ -4,20 +4,30 @@ Run Pi's `bash`, `read`, `write`, `edit`, `ls`, `find` and `grep` operations
 through the [nono CLI](https://nono.sh/). No extension settings, generated
 profiles, daemon or persistent worker.
 
+## Install from Git
+
+On macOS or Linux, install Git, Node.js 24+, Pi 1.11+, nono, Bash, `file` and
+ripgrep (`rg`). Then install the extension for your Pi sessions:
+
+```sh
+pi install git:github.com/spence-s/pi-nono-tools
+```
+
+To install only for the current project, use `pi install --local git:github.com/spence-s/pi-nono-tools` instead. Pi loads project packages after you trust the project.
+
 ## Use
 
-Install Node.js 24+, Pi 1.11+, nono, Bash, `file` and ripgrep (`rg`) on macOS
-or Linux. From this checkout:
+Start `pi` normally to use nono's defaults, or select an existing native nono profile:
+
+```sh
+NONO_PROFILE=my-profile pi
+```
+
+To try a local checkout without installing the extension, run these commands from the repository root:
 
 ```sh
 npm ci
 pi -e ./src/index.ts
-```
-
-To select an existing native nono profile:
-
-```sh
-NONO_PROFILE=my-profile pi -e ./src/index.ts
 ```
 
 The extension launches `nono --silent run --allow-cwd -- <program> ...` from

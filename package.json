@@ -24,7 +24,7 @@
     "build": "rimraf dist && tsc -p tsconfig.build.json",
     "check": "tsc -p tsconfig.json --noEmit",
     "lint": "xo",
-    "prepare": "husky",
+    "prepare": "node --input-type=module -e \"if (process.env.NODE_ENV !== 'production') (await import('husky')).default()\"",
     "release": "np",
     "test": "node --test test/**/*.test.ts",
     "test:coverage": "node --test --experimental-test-coverage test/**/*.test.ts",
