@@ -1,0 +1,68 @@
+{
+  "name": "pi-nono-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Run Pi tool operations through the nono CLI.",
+  "license": "MIT",
+  "repository": "github:spence-s/pi-nono-tools",
+  "homepage": "https://github.com/spence-s/pi-nono-tools",
+  "bugs": "https://github.com/spence-s/pi-nono-tools/issues",
+  "author": "Spencer Snyder <sasnyde2@gmail.com> (https://spencersnyder.io)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "lint": "xo",
+    "prepare": "husky",
+    "release": "np",
+    "test": "node --test test/**/*.test.ts",
+    "test:coverage": "node --test --experimental-test-coverage test/**/*.test.ts",
+    "test:watch": "node --test --watch test/**/*.test.ts",
+    "update": "ncu -i",
+    "test:nono": "node --test test/enforcement.ts"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "keywords": [
+    "pi",
+    "nono",
+    "sandbox"
+  ],
+  "dependencies": {
+    "execa": "^10.2.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@earendil-works/pi-coding-agent": "^1.11.0",
+    "@types/node": "^24.19.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "np": "^12.1.1",
+    "npm-check-updates": "^23.1.1",
+    "rimraf": "^6.1.5",
+    "typescript": "^6.0.3",
+    "xo": "^5.0.1"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.11.0"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  }
+}
